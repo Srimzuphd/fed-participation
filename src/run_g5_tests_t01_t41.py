@@ -16,12 +16,13 @@ import sys
 import time
 import pandas as pd
 
-ROOT = "/working_dir/c_cd51250dc27dd61c"
-G4_DIR = os.path.join(ROOT, "PAPER01_G4_CONFIRMATORY_EVALUATION")
-G5_DIR = os.path.join(ROOT, "PAPER01_G5_FINAL_SCIENTIFIC_VALIDATION")
-FIG_DIR = os.path.join(G5_DIR, "15_PUBLICATION_FIGURES")
-TAB_DIR = os.path.join(G5_DIR, "16_PUBLICATION_TABLES")
-SRC_DIR = os.path.join(G5_DIR, "17_FIGURE_TABLE_GENERATION_SOURCE")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("FED_PARTICIPATION_ROOT", REPO_ROOT)
+G4_DIR = os.environ.get("FED_PARTICIPATION_OUT_DIR", os.path.join(ROOT, "outputs"))
+G5_DIR = os.environ.get("FED_PARTICIPATION_G5_DIR", G4_DIR)
+FIG_DIR = os.environ.get("FED_PARTICIPATION_FIG_DIR", os.path.join(ROOT, "build", "figures"))
+TAB_DIR = os.environ.get("FED_PARTICIPATION_TAB_DIR", os.path.join(ROOT, "build", "tables"))
+SRC_DIR = os.environ.get("FED_PARTICIPATION_SRC_DIR", os.path.join(ROOT, "src"))
 
 
 def main():

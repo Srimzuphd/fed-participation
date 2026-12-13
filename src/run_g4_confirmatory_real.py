@@ -22,11 +22,12 @@ import numpy as np
 from scipy.stats import norm
 from folktables import ACSDataSource, ACSIncome, ACSEmployment, ACSPublicCoverage
 
-BASE_DIR = "/working_dir/c_cd51250dc27dd61c"
-DATA_CACHE = os.path.join(BASE_DIR, "data_cache")
-G3_CKPT_DIR = os.path.join(BASE_DIR, "PAPER01_G3_CORRECTIVE_FEASIBILITY_AND_PROTOCOL_FREEZE", "16_MODEL_CHECKPOINTS")
-G4_DIR = os.path.join(BASE_DIR, "PAPER01_G4_CONFIRMATORY_EVALUATION")
-G4_CKPT_DIR = os.path.join(G4_DIR, "21_MODEL_CHECKPOINTS")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.environ.get("FED_PARTICIPATION_ROOT", REPO_ROOT)
+DATA_CACHE = os.environ.get("FED_PARTICIPATION_DATA_CACHE", os.path.join(BASE_DIR, "data_cache"))
+G3_CKPT_DIR = os.environ.get("FED_PARTICIPATION_G3_CKPT_DIR", os.path.join(BASE_DIR, "checkpoints"))
+G4_DIR = os.environ.get("FED_PARTICIPATION_OUT_DIR", os.path.join(BASE_DIR, "outputs"))
+G4_CKPT_DIR = os.environ.get("FED_PARTICIPATION_CKPT_DIR", os.path.join(BASE_DIR, "checkpoints"))
 os.makedirs(G4_CKPT_DIR, exist_ok=True)
 
 STATES = ["CA", "TX", "FL", "NY", "PA", "IL", "OH", "GA", "NC", "MI", "WA", "MA", "AZ", "CO", "VT"]

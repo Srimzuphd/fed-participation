@@ -10,3 +10,4 @@ build/
 data/
 .DS_Store
 *.log
+data_cache/

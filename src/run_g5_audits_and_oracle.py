@@ -21,15 +21,18 @@ import pandas as pd
 from scipy.stats import wilcoxon
 from folktables import ACSIncome, ACSEmployment, ACSPublicCoverage
 
-ROOT = "/working_dir/c_cd51250dc27dd61c"
-G4_DIR = os.path.join(ROOT, "PAPER01_G4_CONFIRMATORY_EVALUATION")
-G5_DIR = os.path.join(ROOT, "PAPER01_G5_FINAL_SCIENTIFIC_VALIDATION")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("FED_PARTICIPATION_ROOT", REPO_ROOT)
+G4_DIR = os.environ.get("FED_PARTICIPATION_OUT_DIR", os.path.join(ROOT, "outputs"))
+G5_DIR = os.environ.get("FED_PARTICIPATION_G5_DIR", G4_DIR)
+SRC_DIR = os.environ.get("FED_PARTICIPATION_SRC_DIR", os.path.join(ROOT, "src"))
+CKPT_DIR = os.environ.get("FED_PARTICIPATION_CKPT_DIR", os.path.join(ROOT, "checkpoints"))
 os.makedirs(G5_DIR, exist_ok=True)
 
 # Import reusable helpers from G4 confirmatory source (read-only)
 spec = importlib.util.spec_from_file_location(
     "g4_real",
-    os.path.join(G4_DIR, "20_IMPLEMENTATION_SOURCE", "run_g4_confirmatory_real.py"),
+    os.path.join(SRC_DIR, "run_g4_confirmatory_real.py"),
 )
 g4_real = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g4_real)
@@ -123,7 +126,7 @@ def run_c04_exact_oracle_reconciliation():
         ("D2_ACSEmployment", ACSEmployment),
         ("D3_ACSPublicCoverage", ACSPublicCoverage),
     ]
-    ckpt_dir = os.path.join(G4_DIR, "21_MODEL_CHECKPOINTS")
+    ckpt_dir = CKPT_DIR
     acq_rows = []
     oracle_violations = 0
     total_cert_checks = 0

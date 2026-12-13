@@ -17,11 +17,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle
 
-ROOT = "/working_dir/c_cd51250dc27dd61c"
-G4_DIR = os.path.join(ROOT, "PAPER01_G4_CONFIRMATORY_EVALUATION")
-G5_DIR = os.path.join(ROOT, "PAPER01_G5_FINAL_SCIENTIFIC_VALIDATION")
-FIG_DIR = os.path.join(G5_DIR, "15_PUBLICATION_FIGURES")
-TAB_DIR = os.path.join(G5_DIR, "16_PUBLICATION_TABLES")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("FED_PARTICIPATION_ROOT", REPO_ROOT)
+G4_DIR = os.environ.get("FED_PARTICIPATION_OUT_DIR", os.path.join(ROOT, "outputs"))
+G5_DIR = os.environ.get("FED_PARTICIPATION_G5_DIR", G4_DIR)
+CONFIG_DIR = os.environ.get("FED_PARTICIPATION_CONFIG_DIR", os.path.join(ROOT, "configs"))
+FIG_DIR = os.environ.get("FED_PARTICIPATION_FIG_DIR", os.path.join(ROOT, "build", "figures"))
+TAB_DIR = os.environ.get("FED_PARTICIPATION_TAB_DIR", os.path.join(ROOT, "build", "tables"))
 os.makedirs(FIG_DIR, exist_ok=True)
 os.makedirs(TAB_DIR, exist_ok=True)
 
@@ -605,7 +607,8 @@ def generate_all_tables():
     write_tex("T08_confidence_budget_ledger.tex", "\n".join(lines))
 
     # T09: Communication & Runtime Audit
-    with open(os.path.join(G4_DIR, "25_RUNTIME_AND_MEMORY.json")) as f:
+    rt_json = os.path.join(CONFIG_DIR, "25_RUNTIME_AND_MEMORY.json") if os.path.exists(os.path.join(CONFIG_DIR, "25_RUNTIME_AND_MEMORY.json")) else os.path.join(G4_DIR, "25_RUNTIME_AND_MEMORY.json")
+    with open(rt_json) as f:
         rt = json.load(f)
     lines = [
         r"\begin{table*}[!t]",
