@@ -1,0 +1,13 @@
+dataset,regime,mean_param_dist,delta_pop_clipped,delta_pop_unclipped,delta_pop_01,frac_favor_f1,frac_favor_f2,cross_client_var,clip_matches_unclip,clip_matches_01
+D1_ACSIncome,R1_OrigFedLogReg,1.373492,-0.02773,-0.055313,-0.004853,1.0,0.0,3.07e-06,1,1
+D1_ACSIncome,R2_ProximalCkpt,0.781414,-0.013438,-0.026729,-0.002852,1.0,0.0,9.6e-07,1,1
+D1_ACSIncome,R3_ERM_vs_GroupRewt,0.932566,-0.010707,-0.021868,-0.018011,0.9333,0.0667,4.913e-05,1,1
+D1_ACSIncome,R4_Global_vs_Personalized,0.105083,0.001708,0.00336,0.000857,0.0,1.0,2.5e-07,1,1
+D2_ACSEmployment,R1_OrigFedLogReg,1.334748,-0.026373,-0.052745,-0.010224,1.0,0.0,2.57e-06,1,1
+D2_ACSEmployment,R2_ProximalCkpt,0.792554,-0.013991,-0.027981,-0.006133,1.0,0.0,7.3e-07,1,1
+D2_ACSEmployment,R3_ERM_vs_GroupRewt,0.339524,-0.002017,-0.004033,-0.005634,0.9333,0.0667,1.26e-06,1,1
+D2_ACSEmployment,R4_Global_vs_Personalized,0.104889,0.001656,0.003312,0.001538,0.0,1.0,8e-08,1,1
+D3_ACSPublicCoverage,R1_OrigFedLogReg,2.148757,-0.049447,-0.098894,-0.004589,1.0,0.0,0.00023838,1,1
+D3_ACSPublicCoverage,R2_ProximalCkpt,0.64988,-0.009755,-0.01951,-0.000829,1.0,0.0,2.107e-05,1,1
+D3_ACSPublicCoverage,R3_ERM_vs_GroupRewt,1.771932,-0.025908,-0.051815,-0.050355,1.0,0.0,0.00023001,1,1
+D3_ACSPublicCoverage,R4_Global_vs_Personalized,0.11313,0.002718,0.005437,0.000595,0.0,1.0,5.25e-06,1,1

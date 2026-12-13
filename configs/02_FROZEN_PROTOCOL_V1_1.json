@@ -1,0 +1,33 @@
+{
+  "protocol_version": "G4_FROZEN_v1.1_AMENDED",
+  "freeze_date": "2026-12-13",
+  "amendment_basis": "Prospective preflight corrections P01-P06 applied prior to G4 execution",
+  "scientific_outcome_basis": "OUTCOME_B_SCIENTIFICALLY_MEANINGFUL_LIMITATION",
+  "datasets": {
+    "D1_ACSIncome": {"role": "locked_protocol_replication_new_participation_realizations", "states": 15},
+    "D2_ACSEmployment": {"role": "locked_protocol_replication_new_participation_realizations", "states": 15},
+    "D3_ACSPublicCoverage": {"role": "untouched_external_task_validation", "states": 15},
+    "Synthetic_S01_S14": {"role": "controlled_structural_and_finite_sample_stress_tests", "mc_reps": 1000}
+  },
+  "confirmatory_seeds": {
+    "real_data_seeds_amended_P04": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010],
+    "dev_seeds_strictly_excluded": [101, 202, 303],
+    "mc_seed": 20270401,
+    "mc_reps_per_scenario": 1000
+  },
+  "joint_confidence_budget_P03": {
+    "total_alpha": 0.05,
+    "deterministic_coupling_C0_C1": {"alpha_risk": 0.05, "alpha_coup": 0.0},
+    "statistical_coupling_C3_C4": {"alpha_risk": 0.025, "alpha_coup": 0.025},
+    "sequential_acquisition_C3": {"alpha_risk_simultaneous": 0.025, "alpha_coup": 0.025, "risk_denominator": "2*K"},
+    "historical_drift_allowance_note": "eta_shift is a structural assumption, not a statistical guarantee"
+  },
+  "model_regimes": ["R1_OrigFedLogReg", "R2_ProximalCkpt", "R3_ERM_vs_GroupRewt", "R4_Global_vs_Personalized"],
+  "coupling_mechanisms": ["C0_Global", "C1_ClientSupport", "C2_HistQ_Stat", "C3_HistQ_Drift", "C4_UnlabeledUCB", "C5_OracleL1_Diag", "C6_SensitivityGrid"],
+  "participation_mechanisms": ["P0", "P1", "P2", "P3", "P4"],
+  "baselines": ["B0", "B1", "B2a_OracleIPW_Diag", "B2b_EstIPW", "B3_OutcomeReg", "B4_AIPW_DR", "B5_Sensitivity", "B6_UnpairedManskiCI", "B7_CoupledEBCI", "B8_Oracle_Diag"],
+  "acquisition_policies": ["A0_Random", "A1_Weight", "A2_Gamma", "A3_GammaPerCost", "A4_ExactOptCover", "A5_Oracle_Diag"],
+  "acquisition_cost_regimes": ["Equal", "WeightProp", "HeteroNonWeight"],
+  "stress_tests": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14"],
+  "runtime_budget_minutes": 60
+}

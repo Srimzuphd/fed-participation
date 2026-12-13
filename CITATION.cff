@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Structural Limits of Model-Ranking Certification under Incomplete Federated Evaluation"
+message: "If you use this software or replication artifacts, please cite this work."
+type: software
+authors:
+  - family-names: "Ravindranath"
+    given-names: "Sripada H."
+    email: "mzu250004272@mzu.edu.in"
+    affiliation: "Department of Computer Science and Engineering, Mizoram University, Aizawl, India"
+  - family-names: "Ambeth Kumar"
+    given-names: "V. D."
+    email: "ambeth@mzu.edu.in"
+    affiliation: "Department of Computer Science and Engineering, Mizoram University, Aizawl, India"
+repository-code: "https://github.com/Srimzuphd/fed-participation"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"
+keywords:
+  - federated learning
+  - federated evaluation
+  - partial identification
+  - model ranking
+  - uncertainty quantification
+  - missing data

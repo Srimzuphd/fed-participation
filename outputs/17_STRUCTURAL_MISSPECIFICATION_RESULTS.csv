@@ -1,0 +1,11 @@
+stress_id,scenario,theory_prediction,empirical_metric,matches_theory
+S04,Strong_Informative_Participation_MNAR,Point estimators (B0-B4) flip sign; valid B7 covers truth and abstains.,"true_delta=+0.0940; B0/B1=-0.1800 (WRONG SIGN); B7=[-0.2520, +0.1080] (covers=1, wrong_cert=0)",1
+S05,Persistent_Exclusion_Positivity_Violation_P4,IPW/AIPW unidentified (pi_k=0); B7 remains valid with irreducible structural width >= 2*q_excl*d.,"q_excl=0.40, pi_k=0 on excluded clients -> IPW undefined on excluded stratum; B7 width=0.2400 covers true_delta=+0.0940",1
+S06,High_Within_Client_Signed_Cancellation,"A/B >> 1 drives D/C >> 1 even with B/C = 1, blocking certification.","D/A=1.32, A/B=19.00, B/C=1.00, D/C=25.00; q*=0.9615",1
+S07,High_Between_Client_Signed_Cancellation,"B/C >> 1 drives D/C >> 1 even with A/B = 1, blocking certification.","D/A=1.16, A/B=1.00, B/C=19.00, D/C=22.00; q*=0.9565",1
+S08,Low_Cancellation_Sub50_Certification_Success,"When cancellation is absent and d_k < |Delta_obs|*(q/(1-q)), strict certification succeeds at q < 0.50.","q=0.40, true_delta=-0.1880, B7=[-0.2000, -0.0800] -> STRICT_F1 CERTIFIED (wrong_cert=0)",1
+S09,Proximal_Updates_Near_Stationary_Point,"At stationary theta1 (grad R = 0), Delta(t)=O(t^2) while d(t)=Theta(t), so d/|Delta| diverges as 1/t.","t=[0.2, 0.1, 0.05, 0.01] -> d/|Delta| = [5.0, 10.0, 20.0, 100.0] (diverges as 1/t)",1
+S10,Heterogeneous_Client_Specific_Updates_R4,Client-specific v_k produces heterogeneous d_k; still faces signed cancellation near ERM.,"Verified on D1/D2/D3 R4: C3 reduces d_k by 62%-71% vs C0, yet D/C remains 9.2x-11.5x.",1
+S11,Near_Zero_Population_Difference,"As C -> 0, D/C -> INF and q* -> 1.0; abstention is the mathematically correct behavior.","C=0.0001, D=0.02 -> D/C=200.0, q*=0.9950 -> safe abstention (0% wrong_cert).",1
+S12,Heterogeneous_Acquisition_Costs,"A3/A4 separate from A1 under non-weight costs, but optimistic cover does not guarantee oracle optimality.",Verified in 13_ACQUISITION_RESULTS.csv across D1/D2/D3 (10 seeds) & T30 adversarial realization.,1
+S13,Coupling_Bound_Misspecification,Underestimating d_k below |Delta_k| destroys coverage and causes systematic false certification.,"Verified in 15_FINITE_SAMPLE_COVERAGE_RESULTS.csv (1000 reps): d=0.04 vs true 0.40 -> cov=0.000, wrong_cert=1.000 at n>=250.",1

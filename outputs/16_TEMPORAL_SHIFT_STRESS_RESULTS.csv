@@ -1,0 +1,4 @@
+stress_id,scenario,true_op_shift,assumed_eta_shift,true_d_L2,mean_d_C2,C2_valid_rate,C2_wlo,mean_d_C3,C3_valid_rate,C3_wlo,C3_whi,theoretical_prediction
+S01,Stationary_Historical_Moments,0.0,0.05,0.158114,0.157957,0.504,0.4731,0.229434,1.0,0.9962,1.0,C2 and C3 both valid; >=95% coverage
+S02,Bounded_Temporal_Covariate_Shift,0.04,0.05,0.187083,0.158163,0.0,0.0,0.229577,1.0,0.9962,1.0,C3 (eta=0.05) valid; C2 may under-bound true second moment
+S03,Drift_Exceeding_Assumed_Allowance,0.35,0.05,0.33541,0.158205,0.0,0.0,0.229606,0.0,0.0,0.0038,C3 (eta=0.05) invalid; second-moment bound violated under severe shift

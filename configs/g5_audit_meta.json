@@ -1,0 +1,15 @@
+{
+  "audit_wall_seconds": 200.322,
+  "audit_peak_rss_mb": 4499.92,
+  "total_certifying_checks": 5400,
+  "oracle_lower_bound_violations": 0,
+  "g4_exact_match_errors": 0,
+  "seed_cert_summary": {
+    "pooled_cert": 14,
+    "pooled_n": 3600,
+    "seed_mean_pct": 0.3889,
+    "seed_sd_pct": 0.3972,
+    "seed_min_pct": 0.0,
+    "seed_max_pct": 1.3889
+  }
+}

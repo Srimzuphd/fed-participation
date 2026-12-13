@@ -1,0 +1,24 @@
+name: Reproducibility CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Verify artifacts and checksums
+        run: python3 scripts/verify_artifacts.py
+      - name: Run smoke tests
+        run: python3 scripts/run_smoke_tests.py
+      - name: Run pytest suite
+        run: pytest -q

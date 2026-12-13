@@ -1,0 +1,25 @@
+{
+  "title": "Replication Package: Structural Limits of Model-Ranking Certification under Incomplete Federated Evaluation",
+  "upload_type": "software",
+  "description": "Verified Python implementation, saved clipped logistic regression checkpoints, frozen experimental configurations, 17 generated CSV result datasets, and automated reproducibility tests accompanying 'Structural Limits of Model-Ranking Certification under Incomplete Federated Evaluation' (Department of Computer Science and Engineering, Mizoram University, Aizawl, India).",
+  "creators": [
+    {
+      "name": "Ravindranath, Sripada H.",
+      "affiliation": "Department of Computer Science and Engineering, Mizoram University, Aizawl, India"
+    },
+    {
+      "name": "Ambeth Kumar, V. D.",
+      "affiliation": "Department of Computer Science and Engineering, Mizoram University, Aizawl, India"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "federated learning",
+    "federated evaluation",
+    "partial identification",
+    "model ranking",
+    "empirical Bernstein",
+    "reproducibility"
+  ],
+  "access_right": "open"
+}
