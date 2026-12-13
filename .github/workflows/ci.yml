@@ -2,23 +2,66 @@ name: Reproducibility CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "hardening/**" ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
+          cache: "pip"
+
+      - name: Install dependencies (offline-safe verification stack)
         run: pip install -r requirements.txt
-      - name: Verify artifacts and checksums
+
+      - name: Python syntax compilation check
+        run: python3 -m py_compile src/*.py scripts/*.py tests/*.py
+
+      - name: Verify SHA-256 artifact integrity (current & frozen baseline)
         run: python3 scripts/verify_artifacts.py
-      - name: Run smoke tests
+
+      - name: Run mathematical & CSV smoke tests
         run: python3 scripts/run_smoke_tests.py
-      - name: Run pytest suite
-        run: pytest -q
+
+      - name: Run full T01-T20 verification suite
+        run: pytest -v
+
+      - name: Scan tracked files for secrets or hardcoded sandbox paths
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          import re, sys
+          repo = Path(".")
+          pats = [
+              ("github_pat", r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"),
+              ("aws_key", r"AKIA[0-9A-Z]{16}"),
+              ("private_key", r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+              ("working_dir_leak", r"/working_dir/"),
+          ]
+          hits = []
+          for p in sorted(repo.rglob("*")):
+              if not p.is_file() or ".git/" in p.as_posix() or p.suffix in {".npz", ".pdf", ".png"} or p.name == "ci.yml":
+                  continue
+              if p.name == "test_reproducibility_and_math.py":
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="replace")
+              for name, pat in pats:
+                  if re.search(pat, txt):
+                      hits.append((p.as_posix(), name))
+          if hits:
+              print("SECURITY/LEAK SCAN FAILED:", hits)
+              sys.exit(1)
+          print("Security and path-leak scan PASSED (0 hits).")
+          PY

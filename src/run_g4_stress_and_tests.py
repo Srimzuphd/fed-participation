@@ -19,8 +19,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-BASE_DIR = "/working_dir/c_cd51250dc27dd61c"
-G4_DIR = os.path.join(BASE_DIR, "PAPER01_G4_CONFIRMATORY_EVALUATION")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.environ.get("FED_PARTICIPATION_ROOT", REPO_ROOT)
+G4_DIR = os.environ.get("FED_PARTICIPATION_OUT_DIR", os.path.join(BASE_DIR, "outputs"))
 MC_SEED = 20270401
 REPS = 1000
 

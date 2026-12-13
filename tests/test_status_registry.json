@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "base_commit": "c605356d49b6a7ec43f822c37ae02459f1c7a5d5",
+  "verification_mode": "MODE_A_VERIFY",
+  "note_mode_c": "Full Mode C retraining & live ACS PUMS download are intentionally excluded from automated CI.",
+  "tests": [
+    {
+      "id": "T01",
+      "name": "Repository structure",
+      "mode": "MODE_A",
+      "pytest_node": "test_t01_repository_structure"
+    },
+    {
+      "id": "T02",
+      "name": "Dependency imports",
+      "mode": "MODE_A",
+      "pytest_node": "test_t02_dependency_imports"
+    },
+    {
+      "id": "T03",
+      "name": "Configuration parsing",
+      "mode": "MODE_A",
+      "pytest_node": "test_t03_configuration_parsing"
+    },
+    {
+      "id": "T04",
+      "name": "Checkpoint loading",
+      "mode": "MODE_A",
+      "pytest_node": "test_t04_checkpoint_loading"
+    },
+    {
+      "id": "T05",
+      "name": "Frozen seed consistency",
+      "mode": "MODE_A",
+      "pytest_node": "test_t05_frozen_seed_consistency"
+    },
+    {
+      "id": "T06",
+      "name": "Identification-bound calculations",
+      "mode": "MODE_A",
+      "pytest_node": "test_t06_identification_bound_calculations"
+    },
+    {
+      "id": "T07",
+      "name": "Box-and-strip feasibility",
+      "mode": "MODE_A",
+      "pytest_node": "test_t07_box_and_strip_feasibility"
+    },
+    {
+      "id": "T08",
+      "name": "Cancellation decomposition",
+      "mode": "MODE_A",
+      "pytest_node": "test_t08_cancellation_decomposition"
+    },
+    {
+      "id": "T09",
+      "name": "Confidence-budget accounting",
+      "mode": "MODE_A",
+      "pytest_node": "test_t09_confidence_budget_accounting"
+    },
+    {
+      "id": "T10",
+      "name": "Finite-sample interval construction",
+      "mode": "MODE_A",
+      "pytest_node": "test_t10_finite_sample_interval_construction"
+    },
+    {
+      "id": "T11",
+      "name": "Acquisition policy calculations",
+      "mode": "MODE_A",
+      "pytest_node": "test_t11_acquisition_policy_calculations"
+    },
+    {
+      "id": "T12",
+      "name": "Retrospective exact optimum",
+      "mode": "MODE_A",
+      "pytest_node": "test_t12_retrospective_exact_optimum"
+    },
+    {
+      "id": "T13",
+      "name": "CSV schema validation",
+      "mode": "MODE_A",
+      "pytest_node": "test_t13_csv_schema_validation"
+    },
+    {
+      "id": "T14",
+      "name": "Numerical claim consistency",
+      "mode": "MODE_A",
+      "pytest_node": "test_t14_numerical_claim_consistency"
+    },
+    {
+      "id": "T15",
+      "name": "Manuscript table reproducibility",
+      "mode": "MODE_A",
+      "pytest_node": "test_t15_manuscript_table_reproducibility"
+    },
+    {
+      "id": "T16",
+      "name": "Figure-data reproducibility",
+      "mode": "MODE_A",
+      "pytest_node": "test_t16_figure_data_reproducibility"
+    },
+    {
+      "id": "T17",
+      "name": "Source checksum integrity",
+      "mode": "MODE_A",
+      "pytest_node": "test_t17_source_checksum_integrity"
+    },
+    {
+      "id": "T18",
+      "name": "Dataset provenance & no raw microdata (static check; runtime split check requires Mode C)",
+      "mode": "MODE_A",
+      "pytest_node": "test_t18_dataset_provenance_and_no_raw_microdata"
+    },
+    {
+      "id": "T19",
+      "name": "Private-data & credential scan",
+      "mode": "MODE_A",
+      "pytest_node": "test_t19_private_data_and_credential_scan"
+    },
+    {
+      "id": "T20",
+      "name": "Clean-environment Mode A verification (distinct from Mode C full retraining)",
+      "mode": "MODE_A",
+      "pytest_node": "test_t20_clean_environment_mode_a_verification"
+    }
+  ]
+}

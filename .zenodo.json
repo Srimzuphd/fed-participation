@@ -1,5 +1,5 @@
 {
-  "title": "Replication Package: Structural Limits of Model-Ranking Certification under Incomplete Federated Evaluation",
+  "title": "Structural Limits of Model-Ranking Certification under Incomplete Federated Evaluation: Reproducibility Package",
   "upload_type": "software",
   "description": "Verified Python implementation, saved clipped logistic regression checkpoints, frozen experimental configurations, 17 generated CSV result datasets, and automated reproducibility tests accompanying 'Structural Limits of Model-Ranking Certification under Incomplete Federated Evaluation' (Department of Computer Science and Engineering, Mizoram University, Aizawl, India).",
   "creators": [
@@ -20,6 +20,13 @@
     "model ranking",
     "empirical Bernstein",
     "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Srimzuphd/fed-participation",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
   ],
   "access_right": "open"
 }
